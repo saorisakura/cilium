@@ -113,7 +113,7 @@ Next, get your head wrapped around how a protocol looks terms of the raw data, a
 Try looking for official definitions of the protocol or API.   Official docs will not only help you quickly 
 learn how the protocol works, but will also help you by documenting tricky corner cases that wouldn't be 
 obvious just from regular use of the protocol.   For example, here are example specs for 
-`Redis Protocol <https://redis.io/topics/protocol>`_ , `Cassandra Protocol <https://github.com/apache/cassandra/blob/trunk/doc/native_protocol_v4.spec>`_,  
+`Redis Protocol <https://redis.io/topics/protocol>`_ (also compatible with `Valkey <https://valkey.io/>`_), `Cassandra Protocol <https://github.com/apache/cassandra/blob/trunk/doc/native_protocol_v4.spec>`_,  
 and `AWS SQS <https://docs.aws.amazon.com/AWSSimpleQueueService/latest/APIReference/Welcome.html>`_ .  
 
 These specs help you understand protocol aspects like: 
@@ -137,7 +137,7 @@ These specs help you understand protocol aspects like:
   
 Sometimes, the protocol spec does not give you a full sense of the set of commands that can be sent over the protocol.  In that 
 case, looking at higher-level user documentation can fill in some of these knowledge gaps.  Here are examples for 
-`Redis Commands <https://redis.io/commands>`_ and `Cassandra CQL Commands <https://docs.datastax.com/en/archived/cql/3.1/cql/cql_reference/cqlCommandsTOC.html>`_ .
+`Redis Commands <https://redis.io/commands>`_ (also compatible with `Valkey <https://valkey.io/commands/>`_) and `Cassandra CQL Commands <https://docs.datastax.com/en/archived/cql/3.1/cql/cql_reference/cqlCommandsTOC.html>`_ .
  
 Another great trick is to use `Wireshark <https://www.wireshark.org>`_  to capture raw packet data between
 a client and server.   For many protocols, the `Wireshark Sample Captures <https://wiki.wireshark.org/SampleCaptures>`_ 
@@ -156,7 +156,7 @@ Step 3: Search for Existing Parser Code / Libraries
 Look for open source Go library/code that can help.    
 Is there existing open source Go code that parse your protocol that you can leverage, 
 either directly as library or a motivating example?  For example, the `tidwall/recon library 
-<https://github.com/tidwall/redcon>`_ parses Redis in Go, and `Vitess 
+<https://github.com/tidwall/redcon>`_ parses Redis and Valkey (Redis-compatible) in Go, and `Vitess 
 <https://github.com/vitessio/vitess>`_ parses MySQL in Go.   `Wireshark dissectors 
 <https://github.com/boundary/wireshark/tree/master/epan/dissectors>`_ also has a wealth of 
 protocol parsers written in C that can serve as useful guidance.    Note:  finding client-only 
